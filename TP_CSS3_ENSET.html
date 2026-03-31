@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TP CSS3 — ENSET Mohammedia</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   EXERCICE 6 — Variables CSS & Thèmes clair / sombre
+   ============================================================ */
+:root {
+  --c-bg:           #f0ece4;
+  --c-surface:      #fff9f0;
+  --c-border:       #d6cfc4;
+  --c-text:         #1a1512;
+  --c-muted:        #7a6f65;
+  --c-primary:      #c0392b;
+  --c-primary-dark: #96281b;
+  --c-accent:       #e8a020;
+  --c-code:         #2c3e50;
+  --radius:         6px;
+  --shadow:         0 2px 12px rgba(0,0,0,.08);
+  --transition:     .3s cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"] {
+  --c-bg:           #12100e;
+  --c-surface:      #1c1916;
+  --c-border:       #2e2924;
+  --c-text:         #f0ece4;
+  --c-muted:        #998c82;
+  --c-primary:      #e05c4a;
+  --c-primary-dark: #c0392b;
+  --c-accent:       #f0b030;
+  --c-code:         #a8d8ea;
+}
+
+/* ============================================================
+   EXERCICE 2 — Reset Box Model
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.7;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ============================================================
+   EXERCICE 3.1 — Barre de navigation Flexbox
+   ============================================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;  /* logo à gauche, liens à droite */
+  align-items: center;
+  padding: 14px 32px;
+  background: var(--c-surface);
+  border-bottom: 2px solid var(--c-primary);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: var(--shadow);
+}
+.logo {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--c-primary);
+  letter-spacing: -1px;
+}
+.logo span { color: var(--c-text); }
+
+/* EXERCICE 1.1 — Sélecteur : tous les liens de nav */
+.nav-links { display: flex; list-style: none; gap: 2px; flex-wrap: wrap; }
+.nav-links a {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--c-muted);
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  transition: color var(--transition), background var(--transition);
+}
+/* EXERCICE 1.1 — Sélecteur : lien actif */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--c-primary);
+  background: rgba(192,57,43,.1);
+}
+
+.theme-toggle {
+  background: none; border: 2px solid var(--c-border);
+  color: var(--c-text); padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; font-size: .8rem; font-family: 'Space Mono', monospace;
+  transition: all var(--transition);
+}
+.theme-toggle:hover { border-color: var(--c-primary); color: var(--c-primary); }
+
+/* ============================================================
+   EXERCICE 4.2 — Layout complet avec Grid Areas
+   ============================================================ */
+.page-layout {
+  display: grid;
+  grid-template-areas: "sidebar main";
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 57px);
+}
+
+/* sidebar = grid-area nommée */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--c-surface);
+  border-right: 1px solid var(--c-border);
+  padding: 24px 16px;
+  position: sticky; top: 57px;
+  height: calc(100vh - 57px);
+  overflow-y: auto;
+}
+.sidebar h3 {
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--c-border);
+}
+.sidebar ul { list-style: none; }
+.sidebar li { margin-bottom: 2px; }
+.sidebar a {
+  display: block;
+  padding: 7px 12px;
+  font-size: .85rem;
+  color: var(--c-muted);
+  text-decoration: none;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+  border-left: 2px solid transparent;
+}
+.sidebar a:hover {
+  color: var(--c-primary);
+  background: rgba(192,57,43,.07);
+  border-left-color: var(--c-primary);
+}
+
+/* main = grid-area nommée */
+.main-content { grid-area: main; padding: 40px 48px; max-width: 860px; }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.section { margin-bottom: 64px; scroll-margin-top: 80px; }
+.section-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: .7rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--c-primary);
+  background: rgba(192,57,43,.1);
+  padding: 4px 10px; border-radius: 3px; margin-bottom: 10px;
+}
+.section h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 6px; }
+.section-desc { color: var(--c-muted); font-size: .9rem; margin-bottom: 28px; }
+.divider { height: 1px; background: var(--c-border); margin: 16px 0 28px; }
+
+.demo-box {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.demo-box h4 {
+  font-family: 'Space Mono', monospace;
+  font-size: .75rem; color: var(--c-muted);
+  margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px;
+}
+code {
+  font-family: 'Space Mono', monospace; font-size: .8rem;
+  background: var(--c-bg); color: var(--c-primary);
+  padding: 2px 6px; border-radius: 3px;
+}
+pre {
+  font-family: 'Space Mono', monospace; font-size: .78rem;
+  background: var(--c-code); color: #ecf0f1;
+  padding: 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; margin-bottom: 16px;
+}
+
+/* ============================================================
+   EXERCICE 1 — Démo navigation
+   ============================================================ */
+.demo-nav { background: var(--c-bg); border-radius: 4px; padding: 12px; }
+.demo-nav ul { list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
+.demo-nav a {
+  padding: 5px 12px; border-radius: 4px; text-decoration: none;
+  font-size: .85rem; color: var(--c-muted);
+  background: var(--c-surface); border: 1px solid var(--c-border);
+}
+/* Exercice 1.1 Q2 — Lien actif */
+.demo-nav a.active { background: var(--c-primary); color: white; border-color: var(--c-primary); }
+
+/* Exercice 1.2 — Barres de spécificité */
+.specificity-bars { display: flex; flex-direction: column; gap: 10px; }
+.spec-item { display: flex; align-items: center; gap: 12px; }
+.spec-label { font-family: 'Space Mono', monospace; font-size: .8rem; width: 160px; flex-shrink: 0; }
+.spec-bar-wrap { flex: 1; background: var(--c-bg); border-radius: 20px; height: 10px; }
+.spec-bar { height: 10px; border-radius: 20px; background: var(--c-primary); }
+.spec-value { font-family: 'Space Mono', monospace; font-size: .75rem; color: var(--c-muted); width: 80px; }
+
+/* ============================================================
+   EXERCICE 2 — Box Model démo
+   ============================================================ */
+.boxmodel-demo { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.bm-box {
+  position: relative;
+  width: 180px; padding: 20px;
+  border: 5px solid var(--c-primary);
+  margin: 15px;
+  background: rgba(192,57,43,.07);
+  border-radius: 2px; text-align: center; font-size: .8rem;
+}
+.bm-box .label-margin {
+  position: absolute; inset: -15px;
+  border: 2px dashed var(--c-accent); border-radius: 4px;
+}
+.calc-table { width: 100%; font-size: .82rem; border-collapse: collapse; }
+.calc-table td { padding: 6px 8px; border-bottom: 1px solid var(--c-border); }
+.calc-table td:last-child { font-family: 'Space Mono', monospace; text-align: right; color: var(--c-primary); font-weight: 700; }
+
+/* ============================================================
+   EXERCICE 3.2 — Cartes Flexbox (footer toujours en bas)
+   ============================================================ */
+.demo-cards { display: flex; gap: 16px; }
+.demo-card {
+  display: flex;
+  flex-direction: column; /* axe vertical */
+  flex: 1;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius); padding: 16px;
+}
+.demo-card h3 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
+.demo-card p  { font-size: .82rem; color: var(--c-muted); flex: 1; /* prend tout l'espace */ }
+
+/* EXERCICE 3.2 — Lien "En savoir plus" toujours en bas de carte */
+.card-link {
+  margin-top: 12px; /* pousse le lien vers le bas */
+  display: inline-block;
+  padding: 7px 14px;
+  background: var(--c-primary); color: white;
+  text-decoration: none; border-radius: var(--radius);
+  font-size: .8rem; font-weight: 600; text-align: center;
+  transition: background var(--transition), transform var(--transition);
+}
+.card-link:hover { background: var(--c-primary-dark); transform: translateY(-2px); }
+
+/* ============================================================
+   EXERCICE 4.1 — Grille responsive automatique
+   ============================================================ */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.grid-card {
+  background: var(--c-bg); border: 1px solid var(--c-border);
+  border-radius: var(--radius); padding: 20px;
+  text-align: center; font-weight: 700; font-size: .85rem; color: var(--c-muted);
+  transition: all var(--transition);
+}
+.grid-card:hover { border-color: var(--c-primary); color: var(--c-primary); transform: translateY(-3px); box-shadow: var(--shadow); }
+
+/* Grid Areas — démo visuelle */
+.layout-demo {
+  display: grid;
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  grid-template-columns: 90px 1fr;
+  grid-template-rows: 36px 1fr 30px;
+  gap: 6px; height: 180px;
+  font-size: .75rem; font-weight: 700; font-family: 'Space Mono', monospace;
+}
+.ld-header  { grid-area: header;  background: var(--c-primary); color: white; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+.ld-sidebar { grid-area: sidebar; background: var(--c-accent);  color: white; display: flex; align-items: center; justify-content: center; border-radius: 4px; font-size: .7rem; }
+.ld-main    { grid-area: main;    background: var(--c-bg); border: 2px dashed var(--c-border); display: flex; align-items: center; justify-content: center; border-radius: 4px; color: var(--c-muted); }
+.ld-footer  { grid-area: footer;  background: var(--c-code); color: #ecf0f1; display: flex; align-items: center; justify-content: center; border-radius: 4px; }
+
+/* ============================================================
+   EXERCICE 5 — Responsive (simulation)
+   ============================================================ */
+.responsive-demo { display: flex; gap: 12px; flex-wrap: wrap; }
+.device-frame { border: 2px solid var(--c-border); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+.device-label { font-family: 'Space Mono', monospace; font-size: .68rem; text-align: center; padding: 4px; background: var(--c-border); color: var(--c-muted); }
+.device-mobile  { width: 100px; }
+.device-tablet  { width: 200px; }
+.device-desktop { width: 340px; }
+.device-screen { background: var(--c-surface); padding: 8px; }
+.mock-nav    { background: var(--c-primary); height: 16px; border-radius: 2px; margin-bottom: 6px; }
+.mock-content { display: grid; gap: 4px; }
+.mock-block  { background: var(--c-bg); height: 10px; border-radius: 2px; }
+.mock-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.mock-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.mock-sidebar { display: grid; grid-template-columns: 30px 1fr; gap: 4px; }
+.mock-side-block { background: var(--c-accent); opacity: .5; border-radius: 2px; }
+
+/* ============================================================
+   EXERCICE 5 — Media Queries Mobile First (réelles)
+   ============================================================ */
+/* Base mobile */
+.container  { width: 100%; padding: 15px; }
+.nav-menu   { display: flex; flex-direction: column; gap: 5px; }
+.sidebar-ex5 { display: none; }
+
+/* Tablette */
+@media (min-width: 768px) {
+  .container  { max-width: 768px; margin: 0 auto; padding: 20px; }
+  .nav-menu   { flex-direction: row; gap: 15px; }
+  .sidebar-ex5 { display: block; width: 200px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container { max-width: 1200px; }
+  .sidebar-ex5 { width: 280px; }
+}
+
+/* ============================================================
+   EXERCICE 7.1 — Bouton animé
+   ============================================================ */
+.demo-btn {
+  padding: 12px 28px;
+  background: var(--c-primary); color: white;
+  border: none; border-radius: var(--radius);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600;
+  transition: background var(--transition), transform .2s ease, box-shadow var(--transition);
+  box-shadow: 0 2px 8px rgba(192,57,43,.3);
+}
+.demo-btn:hover {
+  background: var(--c-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(192,57,43,.35);
+}
+.demo-btn:active { transform: translateY(0); box-shadow: none; }
+
+/* ============================================================
+   EXERCICE 7.2 — Animations @keyframes
+   ============================================================ */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.15); opacity: .7; }
+}
+@keyframes bounce-in {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.spinner {
+  width: 44px; height: 44px;
+  border: 4px solid var(--c-border);
+  border-top-color: var(--c-primary);
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}
+.pulse-box  { width: 44px; height: 44px; background: var(--c-accent); border-radius: var(--radius); animation: pulse 1.5s ease-in-out infinite; }
+.bounce-box { width: 44px; height: 44px; background: var(--c-primary); border-radius: 50%; animation: bounce-in .8s cubic-bezier(.36,.07,.19,.97) forwards; }
+.anim-demos { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+.anim-item  { text-align: center; }
+.anim-label { font-size: .7rem; color: var(--c-muted); margin-top: 8px; font-family: 'Space Mono', monospace; }
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+.quiz { display: flex; flex-direction: column; gap: 24px; }
+.quiz-q { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--radius); padding: 20px; }
+.quiz-q p { font-weight: 600; margin-bottom: 14px; font-size: .9rem; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border: 2px solid var(--c-border);
+  border-radius: var(--radius); cursor: pointer;
+  font-size: .85rem; transition: all var(--transition); user-select: none;
+}
+.quiz-opt:hover { border-color: var(--c-accent); background: rgba(232,160,32,.07); }
+.quiz-opt.correct { border-color: #27ae60; background: rgba(39,174,96,.12); color: #27ae60; font-weight: 700; }
+.quiz-opt.wrong   { border-color: var(--c-primary); background: rgba(192,57,43,.08); color: var(--c-primary); }
+.quiz-opt .opt-letter {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c-bg); border: 1px solid var(--c-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Mono', monospace; font-size: .7rem; font-weight: 700; flex-shrink: 0;
+}
+.quiz-result { display: none; margin-top: 10px; font-size: .82rem; color: var(--c-muted); padding: 8px 12px; background: var(--c-bg); border-radius: 4px; border-left: 3px solid var(--c-accent); }
+.quiz-score { display: none; background: var(--c-primary); color: white; border-radius: var(--radius); padding: 20px; text-align: center; font-family: 'Space Mono', monospace; margin-top: 8px; }
+.quiz-score h3 { font-size: 2rem; }
+.quiz-score p  { font-size: .85rem; opacity: .8; margin-top: 4px; }
+.quiz-submit {
+  padding: 12px 28px; background: var(--c-primary); color: white;
+  border: none; border-radius: var(--radius); cursor: pointer;
+  font-weight: 700; font-family: 'DM Sans', sans-serif; font-size: .9rem;
+  transition: all var(--transition);
+}
+.quiz-submit:hover { background: var(--c-primary-dark); transform: translateY(-2px); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer-bar {
+  text-align: center; padding: 20px;
+  font-size: .78rem; color: var(--c-muted);
+  border-top: 1px solid var(--c-border);
+  font-family: 'Space Mono', monospace;
+}
+
+/* ============================================================
+   EXERCICE 5 — Media Query sidebar layout
+   ============================================================ */
+@media (max-width: 768px) {
+  .page-layout { grid-template-areas: "main"; grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .main-content { padding: 24px 20px; }
+  .demo-cards { flex-direction: column; }
+  .navbar { padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+  .nav-links a { font-size: .75rem; padding: 4px 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR — Exercice 3.1 : Flexbox avec justify-content: space-between
+     ============================================================ -->
+<nav class="navbar">
+  <div class="logo">TP<span>CSS3</span></div>
+  <ul class="nav-links">
+    <!-- Exercice 1.1 : .main-nav a  et  .main-nav a.active -->
+    <li><a href="#ex1" class="active">Sélecteurs</a></li>
+    <li><a href="#ex2">Box Model</a></li>
+    <li><a href="#ex3">Flexbox</a></li>
+    <li><a href="#ex4">Grid</a></li>
+    <li><a href="#ex5">Responsive</a></li>
+    <li><a href="#ex6">Variables</a></li>
+    <li><a href="#ex7">Animations</a></li>
+    <li><a href="#ex8">Quiz</a></li>
+  </ul>
+  <button class="theme-toggle" onclick="toggleTheme()">◐ Thème</button>
+</nav>
+
+<!-- ============================================================
+     Exercice 4.2 : Grid Areas — sidebar + main
+     ============================================================ -->
+<div class="page-layout">
+
+  <aside class="sidebar">
+    <h3>Exercices</h3>
+    <ul>
+      <li><a href="#ex1">Ex 1 — Sélecteurs</a></li>
+      <li><a href="#ex2">Ex 2 — Box Model</a></li>
+      <li><a href="#ex3">Ex 3 — Flexbox</a></li>
+      <li><a href="#ex4">Ex 4 — Grid</a></li>
+      <li><a href="#ex5">Ex 5 — Responsive</a></li>
+      <li><a href="#ex6">Ex 6 — Variables CSS</a></li>
+      <li><a href="#ex7">Ex 7 — Animations</a></li>
+      <li><a href="#ex8">Ex 8 — Quiz</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- ============================================================
+         EXERCICE 1 — Sélecteurs & Spécificité
+         ============================================================ -->
+    <section class="section" id="ex1">
+      <div class="section-badge">Exercice 1</div>
+      <h2>Sélecteurs & Spécificité</h2>
+      <p class="section-desc">CSS cible des éléments précis via des sélecteurs, chacun ayant un poids (spécificité).</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>1.1 — Démo navigation avec lien actif</h4>
+        <nav class="demo-nav">
+          <ul>
+            <li><a href="#" class="active">Accueil</a></li>
+            <li><a href="#">À propos</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+        <pre style="margin-top:14px">/* Q1 — Tous les liens dans la navigation */
+.main-nav a { }
+
+/* Q2 — Uniquement le lien actif */
+.main-nav a.active { }
+
+/* Q3 — Article avec classe featured */
+article.post.featured { }
+
+/* Q4 — Premier paragraphe de chaque article */
+article p:first-of-type { }
+
+/* Q5 — Les &lt;li&gt; pairs */
+li:nth-child(even) { }</pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>1.2 — Spécificité (ordre croissant)</h4>
+        <div class="specificity-bars">
+          <div class="spec-item">
+            <span class="spec-label"><code>p</code></span>
+            <div class="spec-bar-wrap"><div class="spec-bar" style="width:5%"></div></div>
+            <span class="spec-value">(0, 0, 1)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label"><code>.text</code></span>
+            <div class="spec-bar-wrap"><div class="spec-bar" style="width:20%"></div></div>
+            <span class="spec-value">(0, 1, 0)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label"><code>p.text</code></span>
+            <div class="spec-bar-wrap"><div class="spec-bar" style="width:35%"></div></div>
+            <span class="spec-value">(0, 1, 1)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label"><code>#main</code></span>
+            <div class="spec-bar-wrap"><div class="spec-bar" style="width:65%"></div></div>
+            <span class="spec-value">(1, 0, 0)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label"><code>#main .text p</code></span>
+            <div class="spec-bar-wrap"><div class="spec-bar" style="width:100%"></div></div>
+            <span class="spec-value">(1, 1, 1)</span>
+          </div>
+        </div>
+        <p style="margin-top:14px; font-size:.82rem; color:var(--c-muted)">
+          ⚑ Même spécificité → la règle <strong>déclarée en dernier</strong> gagne.<br>
+          ⚑ Éviter <code>!important</code> : casse la cascade, rend le code non maintenable.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 2 — Box Model
+         ============================================================ -->
+    <section class="section" id="ex2">
+      <div class="section-badge">Exercice 2</div>
+      <h2>Box Model</h2>
+      <p class="section-desc">Chaque élément CSS est une boîte : contenu + padding + border + margin.</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>2.1 — content-box vs border-box (width:300px, padding:20px, border:5px)</h4>
+        <div class="boxmodel-demo">
+          <div>
+            <div class="bm-box">
+              <div class="label-margin"></div>
+              <div style="font-size:.72rem; line-height:1.6">
+                <strong>content-box</strong><br>
+                300 + 40 + 10 = <code>350px</code>
+              </div>
+            </div>
+            <p style="font-size:.7rem; color:var(--c-muted); text-align:center">— margin (tirets) —</p>
+          </div>
+          <div style="flex:1; min-width:200px">
+            <table class="calc-table">
+              <tr><td>content-box total visible</td><td>350px</td></tr>
+              <tr><td>border-box total visible</td><td>300px ✓</td></tr>
+            </table>
+            <pre style="margin-top:14px">/* 2.1 — Reset universel box-sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2.2 — Centrage horizontal */
+.box { width: 600px; margin: 0 auto; }
+
+/* 2.2 — Centrage horizontal + vertical */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 3 — Flexbox
+         ============================================================ -->
+    <section class="section" id="ex3">
+      <div class="section-badge">Exercice 3</div>
+      <h2>Flexbox</h2>
+      <p class="section-desc">Disposition en une dimension — ligne ou colonne.</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>3.1 — Barre de navigation (logo gauche / liens droite)</h4>
+        <nav style="display:flex; justify-content:space-between; align-items:center; background:var(--c-bg); padding:12px 16px; border-radius:4px; border:1px solid var(--c-border)">
+          <div style="font-weight:800; font-family:'Space Mono',monospace; color:var(--c-primary)">MonSite</div>
+          <ul style="display:flex; list-style:none; gap:12px">
+            <li><a href="#" style="font-size:.82rem; color:var(--c-muted); text-decoration:none">Accueil</a></li>
+            <li><a href="#" style="font-size:.82rem; color:var(--c-muted); text-decoration:none">Services</a></li>
+            <li><a href="#" style="font-size:.82rem; color:var(--c-muted); text-decoration:none">Contact</a></li>
+          </ul>
+        </nav>
+        <pre style="margin-top:14px">.navbar {
+  display: flex;
+  justify-content: space-between; /* logo ↔ liens */
+  align-items: center;            /* centrage vertical */
+}
+.nav-links {
+  display: flex; gap: 20px; list-style: none;
+}</pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>3.2 — Cartes de même hauteur (boutons toujours en bas)</h4>
+        <div class="demo-cards">
+          <div class="demo-card">
+            <h3>Carte 1</h3>
+            <p>Contenu court.</p>
+            <a href="#" class="card-link">En savoir plus</a>
+          </div>
+          <div class="demo-card">
+            <h3>Carte 2</h3>
+            <p>Contenu beaucoup plus long pour tester l'alignement vertical des boutons dans les cartes flexbox.</p>
+            <a href="#" class="card-link">En savoir plus</a>
+          </div>
+          <div class="demo-card">
+            <h3>Carte 3</h3>
+            <p>Contenu moyen.</p>
+            <a href="#" class="card-link">En savoir plus</a>
+          </div>
+        </div>
+        <pre style="margin-top:14px">.cards  { display: flex; gap: 16px; }
+.card   { display: flex; flex-direction: column; flex: 1; }
+.card p { flex: 1; }          /* prend tout l'espace restant */
+.card-link { margin-top: auto; } /* colle le lien en bas */</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 4 — CSS Grid
+         ============================================================ -->
+    <section class="section" id="ex4">
+      <div class="section-badge">Exercice 4</div>
+      <h2>CSS Grid</h2>
+      <p class="section-desc">Disposition en deux dimensions — lignes ET colonnes.</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>4.1 — Grille responsive automatique (auto-fit + minmax)</h4>
+        <div class="grid-cards">
+          <div class="grid-card">Carte 1</div>
+          <div class="grid-card">Carte 2</div>
+          <div class="grid-card">Carte 3</div>
+          <div class="grid-card">Carte 4</div>
+          <div class="grid-card">Carte 5</div>
+          <div class="grid-card">Carte 6</div>
+        </div>
+        <pre style="margin-top:14px">.grid-cards {
+  display: grid;
+  /* s'adapte automatiquement : min 150px par colonne */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+}</pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>4.2 — Layout complet avec Grid Areas</h4>
+        <div class="layout-demo">
+          <div class="ld-header">header</div>
+          <div class="ld-sidebar">sidebar</div>
+          <div class="ld-main">main content</div>
+          <div class="ld-footer">footer</div>
+        </div>
+        <pre style="margin-top:14px">.page-layout {
+  display: grid;
+  grid-template-areas:
+    "header  header"
+    "sidebar main"
+    "footer  footer";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main    { grid-area: main; }
+.footer  { grid-area: footer; }</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 5 — Responsive / Mobile First
+         ============================================================ -->
+    <section class="section" id="ex5">
+      <div class="section-badge">Exercice 5</div>
+      <h2>Responsive Design — Mobile First</h2>
+      <p class="section-desc">On part du mobile et on enrichit avec <code>min-width</code> au fur et à mesure.</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>Simulation des breakpoints</h4>
+        <div class="responsive-demo">
+          <div class="device-frame device-mobile">
+            <div class="device-label">📱 Mobile &lt;768px</div>
+            <div class="device-screen">
+              <div class="mock-nav"></div>
+              <div class="mock-content">
+                <div class="mock-block"></div>
+                <div class="mock-block" style="width:80%"></div>
+                <div class="mock-block" style="height:28px"></div>
+                <div class="mock-block" style="height:28px"></div>
+              </div>
+            </div>
+          </div>
+          <div class="device-frame device-tablet">
+            <div class="device-label">📟 Tablette ≥768px</div>
+            <div class="device-screen">
+              <div class="mock-nav"></div>
+              <div class="mock-sidebar" style="margin-top:6px">
+                <div class="mock-side-block" style="height:50px"></div>
+                <div class="mock-content">
+                  <div class="mock-grid-2"><div class="mock-block" style="height:18px"></div><div class="mock-block" style="height:18px"></div></div>
+                  <div class="mock-block" style="margin-top:4px"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="device-frame device-desktop">
+            <div class="device-label">🖥️ Desktop ≥1024px</div>
+            <div class="device-screen">
+              <div class="mock-nav"></div>
+              <div class="mock-sidebar" style="margin-top:6px">
+                <div class="mock-side-block" style="height:60px"></div>
+                <div>
+                  <div class="mock-grid-3">
+                    <div class="mock-block" style="height:16px"></div>
+                    <div class="mock-block" style="height:16px"></div>
+                    <div class="mock-block" style="height:16px"></div>
+                  </div>
+                  <div class="mock-block" style="margin-top:4px"></div>
+                  <div class="mock-block" style="margin-top:4px;width:60%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre style="margin-top:16px">/* Base mobile (toujours en premier) */
+.container { width: 100%; padding: 15px; }
+.nav-menu  { flex-direction: column; }
+.sidebar   { display: none; }
+
+/* Tablette */
+@media (min-width: 768px) {
+  .container { max-width: 768px; margin: 0 auto; }
+  .nav-menu  { flex-direction: row; gap: 15px; }
+  .sidebar   { display: block; width: 200px; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container { max-width: 1200px; }
+  .sidebar   { width: 280px; }
+}</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 6 — Variables CSS & Thèmes
+         ============================================================ -->
+    <section class="section" id="ex6">
+      <div class="section-badge">Exercice 6</div>
+      <h2>Variables CSS & Thèmes</h2>
+      <p class="section-desc">Cliquez sur <strong>◐ Thème</strong> en haut à droite pour basculer entre clair et sombre !</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>Palette active (change avec le thème)</h4>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--c-primary);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:white;font-family:'Space Mono',monospace;font-weight:700">primary</div>
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--c-accent);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:white;font-family:'Space Mono',monospace;font-weight:700">accent</div>
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--c-surface);border:2px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--c-muted);font-family:'Space Mono',monospace;font-weight:700">surface</div>
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--c-text);display:flex;align-items:center;justify-content:center;font-size:.55rem;color:var(--c-bg);font-family:'Space Mono',monospace;font-weight:700">text</div>
+        </div>
+        <pre>:root {
+  --c-primary: #c0392b;
+  --c-accent:  #e8a020;
+  --c-bg:      #f0ece4;
+  --c-surface: #fff9f0;
+  --c-text:    #1a1512;
+  --c-muted:   #7a6f65;
+  --c-border:  #d6cfc4;
+}
+
+[data-theme="dark"] {
+  --c-primary: #e05c4a;
+  --c-accent:  #f0b030;
+  --c-bg:      #12100e;
+  --c-surface: #1c1916;
+  --c-text:    #f0ece4;
+  --c-muted:   #998c82;
+  --c-border:  #2e2924;
+}
+
+/* Utilisation */
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+}</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 7 — Transitions & Animations
+         ============================================================ -->
+    <section class="section" id="ex7">
+      <div class="section-badge">Exercice 7</div>
+      <h2>Transitions & Animations</h2>
+      <p class="section-desc">Les transitions réagissent aux changements d'état. Les <code>@keyframes</code> tournent en boucle.</p>
+      <div class="divider"></div>
+
+      <div class="demo-box">
+        <h4>7.1 — Bouton animé (survolez !)</h4>
+        <button class="demo-btn">Survolez-moi ✦</button>
+        <pre style="margin-top:16px">.btn {
+  transition: background .3s ease,
+              transform .2s ease,
+              box-shadow .3s ease;
+}
+.btn:hover {
+  background: var(--c-primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(192,57,43,.35);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}</pre>
+      </div>
+
+      <div class="demo-box">
+        <h4>7.2 — Spinners @keyframes</h4>
+        <div class="anim-demos">
+          <div class="anim-item">
+            <div class="spinner"></div>
+            <div class="anim-label">spin ∞</div>
+          </div>
+          <div class="anim-item">
+            <div class="pulse-box"></div>
+            <div class="anim-label">pulse ∞</div>
+          </div>
+          <div class="anim-item" onclick="replayBounce(this)" style="cursor:pointer" title="Cliquez pour rejouer">
+            <div class="bounce-box"></div>
+            <div class="anim-label">bounce (cliquer)</div>
+          </div>
+        </div>
+        <pre style="margin-top:16px">@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 48px; height: 48px;
+  border: 5px solid #ddd;
+  border-top-color: #c0392b;
+  border-radius: 50%;
+  animation: spin .9s linear infinite;
+}</pre>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXERCICE 8 — Quiz interactif
+         ============================================================ -->
+    <section class="section" id="ex8">
+      <div class="section-badge">Exercice 8</div>
+      <h2>Quiz de révision</h2>
+      <p class="section-desc">Répondez à toutes les questions puis cliquez sur <strong>Valider</strong>.</p>
+      <div class="divider"></div>
+
+      <div class="quiz" id="quiz">
+
+        <div class="quiz-q" data-answer="b">
+          <p>1. Quel sélecteur a la spécificité la plus haute ?</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-val="a" onclick="selectOpt(this)"><span class="opt-letter">A</span> .header .nav a</div>
+            <div class="quiz-opt" data-val="b" onclick="selectOpt(this)"><span class="opt-letter">B</span> #header a</div>
+            <div class="quiz-opt" data-val="c" onclick="selectOpt(this)"><span class="opt-letter">C</span> header nav a</div>
+            <div class="quiz-opt" data-val="d" onclick="selectOpt(this)"><span class="opt-letter">D</span> a.active</div>
+          </div>
+          <div class="quiz-result">✅ <strong>#header a</strong> — L'ID (#) donne (1,0,0), bien plus fort que les classes (0,1,0).</div>
+        </div>
+
+        <div class="quiz-q" data-answer="b">
+          <p>2. Avec <code>box-sizing: border-box</code>, un élément <code>width: 200px</code> + <code>padding: 20px</code> a une largeur totale de :</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-val="a" onclick="selectOpt(this)"><span class="opt-letter">A</span> 240px</div>
+            <div class="quiz-opt" data-val="b" onclick="selectOpt(this)"><span class="opt-letter">B</span> 200px</div>
+            <div class="quiz-opt" data-val="c" onclick="selectOpt(this)"><span class="opt-letter">C</span> 220px</div>
+            <div class="quiz-opt" data-val="d" onclick="selectOpt(this)"><span class="opt-letter">D</span> 160px</div>
+          </div>
+          <div class="quiz-result">✅ <strong>200px</strong> — <code>border-box</code> inclut padding et border dans la largeur déclarée.</div>
+        </div>
+
+        <div class="quiz-q" data-answer="c">
+          <p>3. Pour centrer verticalement ET horizontalement avec Flexbox :</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-val="a" onclick="selectOpt(this)"><span class="opt-letter">A</span> justify-content: center</div>
+            <div class="quiz-opt" data-val="b" onclick="selectOpt(this)"><span class="opt-letter">B</span> align-items: center</div>
+            <div class="quiz-opt" data-val="c" onclick="selectOpt(this)"><span class="opt-letter">C</span> justify-content: center ET align-items: center</div>
+            <div class="quiz-opt" data-val="d" onclick="selectOpt(this)"><span class="opt-letter">D</span> text-align: center</div>
+          </div>
+          <div class="quiz-result">✅ <strong>Les deux</strong> — <code>justify-content</code> = axe X, <code>align-items</code> = axe Y.</div>
+        </div>
+
+        <div class="quiz-q" data-answer="b">
+          <p>4. La valeur <code>1fr</code> en CSS Grid signifie :</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-val="a" onclick="selectOpt(this)"><span class="opt-letter">A</span> 1 pixel</div>
+            <div class="quiz-opt" data-val="b" onclick="selectOpt(this)"><span class="opt-letter">B</span> 1 fraction de l'espace disponible</div>
+            <div class="quiz-opt" data-val="c" onclick="selectOpt(this)"><span class="opt-letter">C</span> 1 pourcentage</div>
+            <div class="quiz-opt" data-val="d" onclick="selectOpt(this)"><span class="opt-letter">D</span> 1 rem</div>
+          </div>
+          <div class="quiz-result">✅ <strong>Fraction</strong> — <code>fr</code> = fraction de l'espace disponible après les colonnes fixes.</div>
+        </div>
+
+        <div class="quiz-q" data-answer="b">
+          <p>5. L'approche "Mobile First" utilise :</p>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-val="a" onclick="selectOpt(this)"><span class="opt-letter">A</span> max-width dans les media queries</div>
+            <div class="quiz-opt" data-val="b" onclick="selectOpt(this)"><span class="opt-letter">B</span> min-width dans les media queries</div>
+            <div class="quiz-opt" data-val="c" onclick="selectOpt(this)"><span class="opt-letter">C</span> device-width</div>
+            <div class="quiz-opt" data-val="d" onclick="selectOpt(this)"><span class="opt-letter">D</span> orientation</div>
+          </div>
+          <div class="quiz-result">✅ <strong>min-width</strong> — On part du mobile et on ajoute des styles quand l'écran est au moins X px.</div>
+        </div>
+
+        <div id="quiz-score" class="quiz-score">
+          <h3 id="score-val">0/5</h3>
+          <p id="score-msg">Résultat</p>
+        </div>
+
+        <button class="quiz-submit" onclick="submitQuiz()">✦ Valider le quiz</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer-bar">
+  TP CSS3 — ENSET Mohammedia · Abdelaziz DAAIF &nbsp;|&nbsp; Tous les exercices sont interactifs ✦
+</footer>
+
+<script>
+  // EXERCICE 7 — Replay animation bounce au clic
+  function replayBounce(container) {
+    const box = container.querySelector('.bounce-box');
+    box.style.animation = 'none';
+    // forcer le reflow du navigateur avant de remettre l'animation
+    void box.offsetWidth;
+    box.style.animation = 'bounce-in .8s cubic-bezier(.36,.07,.19,.97) forwards';
+  }
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.dataset.theme = html.dataset.theme === 'dark' ? '' : 'dark';
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // EXERCICE 8 — Quiz interactif
+  function selectOpt(el) {
+    const parent = el.closest('.quiz-q');
+    parent.querySelectorAll('.quiz-opt').forEach(o => {
+      o.classList.remove('selected');
+      o.style.borderColor = '';
+      o.style.background  = '';
+    });
+    el.classList.add('selected');
+    el.style.borderColor = 'var(--c-accent)';
+    el.style.background  = 'rgba(232,160,32,.1)';
+  }
+
+  function submitQuiz() {
+    const questions = document.querySelectorAll('.quiz-q');
+    let score = 0;
+    questions.forEach(q => {
+      const correct  = q.dataset.answer;
+      const selected = q.querySelector('.quiz-opt.selected');
+      q.querySelector('.quiz-result').style.display = 'block';
+      q.querySelectorAll('.quiz-opt').forEach(o => {
+        o.style.pointerEvents = 'none';
+        o.style.borderColor   = '';
+        o.style.background    = '';
+        if (o.dataset.val === correct)              o.classList.add('correct');
+        else if (o.classList.contains('selected'))  o.classList.add('wrong');
+      });
+      if (selected && selected.dataset.val === correct) score++;
+    });
+
+    const scoreEl = document.getElementById('quiz-score');
+    scoreEl.style.display = 'block';
+    document.getElementById('score-val').textContent = score + '/5';
+    const msgs = ['Courage ! 💪', 'Pas mal ! 👍', 'Bien joué ! 🎯', 'Excellent ! 🔥', 'Presque parfait ! ⭐', 'Parfait ! 🏆'];
+    document.getElementById('score-msg').textContent = msgs[score];
+    document.querySelector('.quiz-submit').style.display = 'none';
+    scoreEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+</script>
+</body>
+</html>
